@@ -1,0 +1,66 @@
+{
+  "_comment": "Aion2-HumanBot 配置。所有坐标按窗口客户区相对坐标（1280x720 基准，其他分辨率按比例换算）。",
+
+  "game": {
+    "window_title": "AION 2",
+    "launch_wait_sec": 120,
+    "resolution_base": [1280, 720],
+    "operation_mode": "Aion1"
+  },
+
+  "human": {
+    "profile": "casual_evening",
+    "reaction_ms":       { "mean": 220,  "sigma": 90,  "min": 80,  "max": 600 },
+    "input_gap_ms":      { "mean": 140,  "sigma": 60,  "min": 50,  "max": 500 },
+    "hold_jitter":       { "mean": 0.12, "sigma": 0.05, "min": 0.04, "max": 0.28 },
+    "mouse_curve":       { "type": "bezier", "overshoot_prob": 0.35, "overshoot_px": 18 },
+    "micro_pause": {
+      "per_action_prob": 0.06,
+      "duration_ms":     { "mean": 1800, "sigma": 900, "min": 400, "max": 6000 }
+    },
+    "distraction": {
+      "per_min_prob": 0.08,
+      "duration_ms":   { "mean": 25000, "sigma": 15000, "min": 8000, "max": 90000 }
+    }
+  },
+
+  "schedule": {
+    "shifts": [
+      { "start": "19:30", "end": "23:50", "days": [1,2,3,4,5] },
+      { "start": "10:00", "end": "13:00", "days": [6,7] },
+      { "start": "20:00", "end": "01:30", "days": [6] }
+    ],
+    "break_every_min": 55,
+    "break_min":       { "mean": 8, "sigma": 3, "min": 5, "max": 20 },
+    "max_continuous_hour": 6,
+    "anti_pattern": true
+  },
+
+  "combat": {
+    "rotation_file": "rotations/gladiator.json",
+    "heal_percent": 45,
+    "potion_percent": 30,
+    "loot_radius_px": 260,
+    "combat_timeout_sec": 45
+  },
+
+  "gather": {
+    "enable": false,
+    "nodes": ["Aether", "Ore", "Herb"],
+    "route": [ [640, 380], [820, 300], [480, 520] ]
+  },
+
+  "recovery": {
+    "captcha": "pause_and_notify",
+    "disconnect": "auto_relogin",
+    "death": "release_and_move",
+    "stuck_min_sec": 40,
+    "panic_key": "F12"
+  },
+
+  "logging": {
+    "dir": "logs",
+    "level": "info",
+    "screenshot_on_anomaly": true
+  }
+}

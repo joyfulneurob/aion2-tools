@@ -1,0 +1,17 @@
+{
+  "_comment": "剑星（Gladiator）输出循环示例。predicates 支持：hp_pct, mp_pct, cp_pct, target_groggy, key_available。actions 的 key 是游戏键位。",
+  "class": "Gladiator",
+  "aoe_threshold_mobs": 3,
+  "steps": [
+    { "name": "체력회복", "key": "F1", "predicate": "hp_pct < 45", "cooldown": 18 },
+    { "name": "전투의기도", "key": "F2", "predicate": "always", "cooldown": 120 },
+    { "name": "분쇄연타", "key": "1", "predicate": "always", "cooldown": 0.4 },
+    { "name": "회전베기", "key": "2", "predicate": "always", "cooldown": 7 },
+    { "name": "기운낫", "key": "3", "predicate": "target_groggy", "cooldown": 12 },
+    { "name": "발차기연계", "key": "4", "predicate": "always", "cooldown": 15 },
+    { "name": "공성준비", "key": "F3", "predicate": "cp_pct > 60", "cooldown": 30 }
+  ],
+  "single_target": ["1", "2", "4"],
+  "aoe": ["5", "6"],
+  "finisher": { "key": "3", "predicate": "target_groggy" }
+}

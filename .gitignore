@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+venv-*/
+.pytest_cache/
+.mypy_cache/
+
+# 运行时产物
+logs/
+*.log
+out/
+
+# 构建产物
+build/
+build-*/
+cmake-build-*/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+
+# 本地/临时
+.slb-scratch/
+.slb-build-check/
+_tmp/
+*.bak
+.tmp/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+*.user
+*.suo

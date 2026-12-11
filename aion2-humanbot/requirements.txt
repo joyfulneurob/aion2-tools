@@ -1,0 +1,8 @@
+# 核心零依赖；以下为运行期可选依赖（缺失时自动降级，见 README「降级矩阵」）
+mss>=9.0        # 屏幕采集（比 PIL.ImageGrab 快且跨平台）
+opencv-python>=4.8
+numpy>=1.24
+pyautogui>=0.9.54   # 输入后端之一；Windows 上优先用 SendInput 直调（ctypes，零依赖）
+
+# 可选：守护者验证（CAPTCHA）OCR——不开也能跑（检测到就暂停+告警）
+# ddddocr>=1.4.11

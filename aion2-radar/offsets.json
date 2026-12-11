@@ -1,0 +1,78 @@
+{
+  "_comment": "AION2-Radar 偏移配置。所有版本相关偏移集中在此，游戏更新后只需重跑 Dumper-7 更新本文件，无需重编译。字段单位：字节偏移。'auto' 表示由模块自动探测。",
+  "process": {
+    "executable": "Aion2.exe",
+    "scan_retry_ms": 3000
+  },
+  "ue5": {
+    "module_name": "Aion2.exe",
+    "GWorld": 0,
+    "GEngine": 0,
+    "GNames": 0,
+    "GObjects": 0
+  },
+  "structs": {
+    "UWorld": {
+      "PersistentLevel": 0x30,
+      "OwningGameInstance": 0x1B0
+    },
+    "UGameInstance": {
+      "LocalPlayers": 0x38
+    },
+    "ULocalPlayer": {
+      "PlayerController": 0x30
+    },
+    "APlayerController": {
+      "AcknowledgedPawn": 0x33A0,
+      "Pawn": 0x33A0
+    },
+    "ULevel": {
+      "Actors": 0xA0
+    },
+    "AActor": {
+      "RootComponent": 0x1F8,
+      "NamePrivate": 0x18,
+      "Instigator": 0x0
+    },
+    "USceneComponent": {
+      "RelativeLocation": 0x140,
+      "ComponentToWorld": 0x1E0
+    },
+    "FNamePool": {
+      "block_size": 0x20000,
+      "current_block": 8,
+      "blocks": 16,
+      "entry_stride": 2,
+      "handle_block_shift": 16
+    }
+  },
+  "entities": {
+    "_comment": "按 FName 前缀分类。匹配用 startswith/contains。",
+    "classes": {
+      "player_self": ["PlayerController", "PlayerPawn", "Character"],
+      "player_enemy": ["AIONPlayer", "PlayerCharacter", "Daeva"],
+      "player_friendly": [],
+      "monster": ["Monster", "NpcMonster", "Mob", "Drakan", "Balaur", "Beast"],
+      "npc": ["Npc", "Merchant", "Guard", "QuestNpc"],
+      "gather": ["Gather", "Ore", "Herb", "Aether", "Node", "Fiber", "Crystal", "Essence"],
+      "portal": ["Portal", "Rift", "Teleport"],
+      "loot": ["Loot", "Drop", "Pickup"]
+    },
+    "distance_min_m": 1.0,
+    "distance_max_m": 300.0
+  },
+  "radar": {
+    "refresh_ms": 100,
+    "range_m": 120,
+    "range_steps": [40, 80, 120, 200, 300],
+    "zoom_wheel_factor": 1.15,
+    "window_w": 480,
+    "window_h": 480,
+    "always_on_top": true,
+    "rotate_with_player": true
+  },
+  "logging": {
+    "file": "radar.log",
+    "level": "info"
+  }
+}
